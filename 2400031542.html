@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product List Filter</title>
+
+    <!-- React and Babel CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <!-- Your React code here -->
+    <script type="text/babel">
+      const { useState } = React;
+
+      function App() {
+        const products = [
+          { name: "Notebook", price: 50, category: "Stationery" },
+          { name: "Pen", price: 10, category: "Stationery" },
+          { name: "School Bag", price: 500, category: "Bags" },
+          { name: "Laptop", price: 55000, category: "Electronics" },
+          { name: "Headphones", price: 2000, category: "Electronics" },
+          { name: "Tote Bag", price: 300, category: "Bags" },
+        ];
+
+        const [selectedCategory, setSelectedCategory] = useState("All");
+
+        const filteredProducts =
+          selectedCategory === "All"
+            ? products
+            : products.filter((p) => p.category === selectedCategory);
+
+        return (
+          <div style={{ textAlign: "center", fontFamily: "Arial" }}>
+            <h2>🛍 Product List</h2>
+
+            <select
+              value={selectedCategory}
+              onChange={(e) => setSelectedCategory(e.target.value)}
+              style={{
+                padding: "8px",
+                marginBottom: "20px",
+                borderRadius: "5px",
+                fontSize: "16px",
+              }}
+            >
+              <option value="All">All</option>
+              <option value="Stationery">Stationery</option>
+              <option value="Bags">Bags</option>
+              <option value="Electronics">Electronics</option>
+            </select>
+
+            <ul style={{ listStyle: "none", padding: 0 }}>
+              {filteredProducts.map((product, index) => (
+                <li
+                  key={index}
+                  style={{
+                    background: "#f2f2f2",
+                    margin: "10px auto",
+                    padding: "10px",
+                    width: "300px",
+                    borderRadius: "8px",
+                    boxShadow: "0 2px 5px rgba(0,0,0,0.1)",
+                  }}
+                >
+                  <strong>{product.name}</strong> <br />
+                  💰 Price: ₹{product.price} <br />
+                  📦 Category: {product.category}
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      }
+
+      const root = ReactDOM.createRoot(document.getElementById("root"));
+      root.render(<App />);
+    </script>
+  </body>
+</html>
